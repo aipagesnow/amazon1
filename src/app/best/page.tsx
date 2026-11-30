@@ -33,12 +33,6 @@ const VERDICT_ROWS = [
   { situation: "Diamond you’d carry (when listed)", slug: "litelok-x1" },
 ] as const;
 
-/** Brand RRPs we can stand behind. Every other shortlist lock stays "Check price". */
-const PRICE_BAND: Record<string, string> = {
-  B0BLT59NFJ: "about £150",
-  B0D77XJR4Z: "about £250",
-};
-
 const TRACKING = [
   {
     model: "Litelok X3",
@@ -48,7 +42,7 @@ const TRACKING = [
   },
   {
     model: "Kryptonite New York Diamond (Standard)",
-    why: "Cycling UK’s most secure in its group test; Bennetts BikeSocial (February 2026) lists about £270 and 2.36 kg.",
+    why: "Cycling UK’s most secure in its group test; Bennetts BikeSocial (February 2026) lists 2.36 kg.",
     source: "Bennetts BikeSocial",
     href: "https://www.bennetts.co.uk/bikesocial/",
   },
@@ -122,10 +116,6 @@ function insurerAcceptance(product: Product): string {
   const pedal = product.specs?.soldSecurePedal;
   if (pedal === "Gold" || pedal === "Diamond") return "Meets the usual Gold minimum";
   return "—";
-}
-
-function priceBand(asin: string): string {
-  return PRICE_BAND[asin] ?? "Check price";
 }
 
 function SourceLink({ href, children }: { href: string; children: string }) {
@@ -278,7 +268,7 @@ export default function BestPage() {
                       <td>{gradePair(p)}</td>
                       <td>{specValue(p, "weightKg") ?? "—"}</td>
                       <td>{specValue(p, "lockingArea") ?? specValue(p, "lockingLength") ?? "—"}</td>
-                      <td>{priceBand(p.asin)}</td>
+                      <td>{"Check price"}</td>
                       <td>{insurerAcceptance(p)}</td>
                       <td>
                         {href ? (
