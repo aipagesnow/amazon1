@@ -129,7 +129,7 @@ export const VS_AFTER_EXTRA: Record<string, string> = {
   "d1000-vs-dx1000":
     "Measure first, then read the full write-ups: [Hiplok D1000](/reviews/hiplok-d1000) and [Hiplok DX1000](/reviews/hiplok-dx1000). For locks sold against grinders, see [what to look for in an anti-grinder lock](/for/anti-grinder). Want lighter Diamond carry? The [Litelok X1](/reviews/litelok-x1) sits on the [best of](/best) shortlist.",
   "d-lock-vs-chain":
-    "Still choosing a daily lock? [Best lock for commuting](/for/commuting) names the Mini-7 and the X1. The folding lock in this set is the [Bordo 6500K](/reviews/abus-bordo-granit-6500k): Sold Secure Gold, 120 cm, with an SH bracket — take it when a Mini will not close and Gold is still enough. The [best of](/best) table puts the daily locks next to the home chain so the weight difference is obvious. If 100 cm of chain won’t reach, the [New York 1415](/reviews/kryptonite-new-york-fahgettaboudit-1415) is the 150 cm version at 6.92kg.",
+    "Still choosing a daily lock? [Best lock for commuting](/for/commuting) names the Mini-7 and the X1. The [best of](/best) table puts both next to the home chain so the weight difference is obvious. If 100 cm of chain won’t reach, the [New York 1415](/reviews/kryptonite-new-york-fahgettaboudit-1415) is the 150 cm version at 6.92kg.",
 };
 
 export const REVIEW_META_OVERRIDES: Record<string, string> = {

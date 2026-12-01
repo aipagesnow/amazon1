@@ -14,7 +14,7 @@ export const DELIVERY_H1 = "Best bike locks for delivery riders and e-bikes";
 export const DELIVERY_META =
   "Bike locks for delivery work and e-bikes: quick to use at every drop, Sold Secure graded for e-bikes where it matters, with weights and locking areas.";
 export const DELIVERY_DIRECT =
-  "Short answer: if you're on an e-bike, we'd carry the Hiplok D1000. It's Sold Secure Diamond for e-bikes as well as ordinary bikes, at 1.93kg, though it has no frame mount. The Litelok X1 is also Diamond for e-bikes, at 1.7kg, if you will carry it. The Oxford Grinder S1 has both Diamond grades and a carry bracket, but at about 2.36kg it is a heavier option for a day of drops. On a pedal bike, the OnGuard Pitbull STD 8003 is Diamond at 1.44kg and clips to the frame, so it's quicker to grab at every drop.";
+  "Short answer: if you're on an e-bike, we'd carry the Hiplok D1000. It's Sold Secure Diamond for e-bikes as well as ordinary bikes, at 1.93kg, though it has no frame mount. The Litelok X1 is also Diamond for e-bikes, at 1.7kg, if you will carry it. The Oxford Grinder S1 has both Diamond grades too. On a pedal bike, the OnGuard Pitbull STD 8003 is Diamond at 1.44kg and clips to the frame, so it's quicker to grab at every drop.";
 
 export const DELIVERY_PICKS: GapPick[] = [
   {
@@ -80,7 +80,7 @@ export const DELIVERY_FAQS: GapFaq[] = [
   },
   {
     q: "What is the best e-bike lock for delivery work?",
-    a: "Match the Powered Cycle grade on the policy first, then how often you will lock up. For a day of drops, the [Hiplok D1000](/reviews/hiplok-d1000) is the e-bike pick here: Sold Secure Diamond for e-bikes, 1.93kg, though there is no frame mount, and you need to measure 92 × 155 mm. The [Litelok X1](/reviews/litelok-x1) is also Diamond for e-bikes at 1.7kg. The [Oxford Grinder S1](/reviews/oxford-grinder-s1) has both Diamond grades and a bracket, but at about 2.36kg it is a heavier carry between drops. The [DX1000](/reviews/hiplok-dx1000) is the wider shackle if the D1000 will not close. Then check the insurer covers business use. [Best bike lock for insurance](/for/insurance) covers the policy side.",
+    a: "Match the Powered Cycle grade on the policy first, then how often you will lock up. For a day of drops, the [Hiplok D1000](/reviews/hiplok-d1000) is the e-bike pick here: Sold Secure Diamond for e-bikes, 1.93kg, though there is no frame mount, and you need to measure 92 × 155 mm. The [Litelok X1](/reviews/litelok-x1) is also Diamond for e-bikes at 1.7kg. The [Oxford Grinder S1](/reviews/oxford-grinder-s1) is also Diamond for e-bikes; the carry weight is in the insurance notes above. The [DX1000](/reviews/hiplok-dx1000) is the wider shackle if the D1000 will not close. Then check the insurer covers business use. [Best bike lock for insurance](/for/insurance) covers the policy side.",
   },
   {
     q: "Is a cable lock enough for a quick delivery stop?",

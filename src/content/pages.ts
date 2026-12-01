@@ -428,7 +428,7 @@ export const CASES: UseCase[] = [
     description:
       "A commute lock is one you will take every day. For most UK riders that is a Gold compact D-lock with a frame clip. Step up to Diamond if the bike is worth the extra weight.",
     directAnswer:
-      "If you want a folding bike lock for a commute, the one in this set is the [ABUS Bordo 6500K](/reviews/abus-bordo-granit-6500k): Sold Secure Gold, 120 cm of folding reach, with an SH bracket. Take it when a rigid Mini will not close and Gold is still enough. If you ride an e-bike, match the Powered Cycle grade on the policy, which is often Diamond. The [Litelok X1](/reviews/litelok-x1) is the usual starting point at 1.7kg when you will still carry it. The [Evolution Mini-7](/reviews/kryptonite-evolution-mini-7) remains the everyday Gold commute lock when a compact shackle already closes.",
+      "The everyday Gold commute lock in this set is the [Evolution Mini-7](/reviews/kryptonite-evolution-mini-7), a compact D-lock to carry when a rigid shackle already closes on your stand. If a Mini will not close and Gold is still enough, look at the [ABUS Bordo 6500K](/reviews/abus-bordo-granit-6500k), the folding lock in this set. If you ride an e-bike, match the Powered Cycle grade on the policy, which is often Diamond. The [Litelok X1](/reviews/litelok-x1) is the usual starting point at 1.7kg when you will still carry it.",
     h2: "Two commute locks that cover most UK riders",
     notFor:
       "This page is aimed at daily riders. If you only need a lock for a shed, a ground anchor, or a heavy chain left at home, the home-chain and long-shackle reviews are a better place to start.",
@@ -466,11 +466,11 @@ export const CASES: UseCase[] = [
       },
       {
         q: "What is the best folding bike lock for a commute?",
-        a: "In this set, the [Bordo 6500K](/reviews/abus-bordo-granit-6500k). It is Sold Secure Gold, with 120 cm of folding reach, and an SH bracket is in the box. Choose it when a rigid Mini will not close and Gold still matches the policy. The Evolution Mini-7 is the lighter Gold daily lock when a compact shackle already closes. A folding lock is not automatically better than a D-lock — it is a different shape for reach.",
+        a: "The folding commute lock in this set is the [ABUS Bordo 6500K](/reviews/abus-bordo-granit-6500k).",
       },
       {
         q: "What is the best lock for an e-bike commute?",
-        a: "Match the Powered Cycle grade on the policy first, which is often Diamond. The [Litelok X1](/reviews/litelok-x1) is the usual starting point: Diamond for ordinary bikes and for e-bikes, at 1.7kg. The D1000 and DX1000 have the same grades if you want Hiplok’s design and have measured the stand. The [Oxford Grinder S1](/reviews/oxford-grinder-s1) also has both Diamond grades and a bracket, at about 2.36kg. Then check the insurer’s approved-lock list. More on matching grades: [best bike lock for insurance](/for/insurance).",
+        a: "Match the Powered Cycle grade on the policy first, which is often Diamond. The [Litelok X1](/reviews/litelok-x1) is the usual starting point at 1.7kg. The D1000 and DX1000 have the same grades if you want Hiplok’s design and have measured the stand. The [Oxford Grinder S1](/reviews/oxford-grinder-s1) is also Diamond for both; the weight and bracket are in the notes above. Then check the insurer’s approved-lock list. More on matching grades: [best bike lock for insurance](/for/insurance).",
       },
     ],
   },
@@ -517,7 +517,7 @@ export const CASES: UseCase[] = [
       },
       {
         q: "What is the best e-bike lock for insurance?",
-        a: "The one that matches the Powered Cycle grade on the policy and, where the insurer publishes a list, appears on that list. If the wording names Powered Cycle Diamond, start with the [Litelok X1](/reviews/litelok-x1) if you will carry 1.7kg, or the [D1000](/reviews/hiplok-d1000) or [DX1000](/reviews/hiplok-dx1000) after you have measured the stand. The [Oxford Grinder S1](/reviews/oxford-grinder-s1) also has both Diamond grades and a carry bracket, at about 2.36kg. Do not use the ABUS 540 or a New York chain to meet an e-bike Diamond line: both are only Gold for e-bikes on our records.",
+        a: "The one that matches the Powered Cycle grade on the policy and, where the insurer publishes a list, appears on that list. If the wording names Powered Cycle Diamond, start with the [Litelok X1](/reviews/litelok-x1) if you will carry 1.7kg, or the [D1000](/reviews/hiplok-d1000) or [DX1000](/reviews/hiplok-dx1000) after you have measured the stand. The [Oxford Grinder S1](/reviews/oxford-grinder-s1) is also on the Diamond list above. Do not use the ABUS 540 or a New York chain to meet an e-bike Diamond line: both are only Gold for e-bikes on our records.",
       },
       {
         q: "Does a cable in the box count?",
@@ -720,7 +720,7 @@ export const PAIRS: Pair[] = [
       },
       {
         q: "How do folding locks compare to D-locks?",
-        a: "On the grade, not on a story about thieves. The folding lock in this set is the Bordo 6500K: Sold Secure Gold, 120 cm and 2.47kg, with an SH bracket. Take it when a Mini will not close and you still want the lock on the bike. A D-lock like the Evolution Mini-7 is also Gold, at 1.61kg, and it is the lighter daily lock when a rigid shackle already closes on your stand.",
+        a: "On the grade, not on a story about thieves. The folding lock in this set is the [Bordo 6500K](/reviews/abus-bordo-granit-6500k). Take it when a Mini will not close and you still want the lock on the bike. The grade, length and weight are in the notes above.",
       },
       {
         q: "What is the best folding bike lock?",
