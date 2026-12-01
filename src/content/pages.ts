@@ -354,6 +354,7 @@ export const REVIEW_GROUPS = [
       "hiplok-d1000",
       "hiplok-dx1000",
       "abus-granit-xplus-540",
+      "oxford-grinder-s1",
     ],
   },
   {

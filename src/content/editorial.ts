@@ -892,6 +892,69 @@ export const reviewCopy: Record<string, ReviewCopy> = {
     altSecond: "litelok-x1",
     altSecondWhy: "You need a Diamond lock to take with you, including the e-bike grade, and you’ll carry 1.7kg.",
   },
+  "oxford-grinder-s1": {
+    hook: "If you need Diamond for an e-bike and want a frame bracket and a roomy shackle, the 320 mm Oxford Grinder S1 is a good option, at about 2.36kg.",
+    job: "Diamond for bikes and e-bikes, bracket included, about 247 × 115 mm inside.",
+    meta: "Oxford Grinder S1 (LK376, 320 mm): Sold Secure Diamond for bikes and e-bikes, about 2.36kg, roomy shackle, carry bracket included. Sold as anti-grinder.",
+    stamp: "Diamond (bikes and e-bikes)",
+    verdict:
+      "The Oxford Grinder S1 in the long 320 mm size (LK376) is Sold Secure Diamond for ordinary bikes and for e-bikes on the Sold Secure listing. Oxford gives a 14 mm hardened steel core under a carbide coating and a carry bracket in the box. Oxford does not publish the weight or inside size, but Bennetts BikeSocial measured the long S1 at 2,355g with about 247 × 115 mm inside. It suits an e-bike or chunky frame where the compact anti-grinder locks will not close. The catch is the weight: at about 2.36kg it is a lock for the bracket, not for a rucksack.",
+    subheads: [
+      "Diamond on both Sold Secure tests",
+      "A roomy shackle for chunky frames",
+      "Weight, bracket and keys",
+      "When to choose this lock or another",
+    ],
+    body: [
+      "Short answer: this is Oxford’s grinder-resistant D-lock, with a square 14 mm hardened steel core under a faceted carbide coating, a double-locking shackle and a disc detainer cylinder. Oxford claims it takes an average of 10 grinder discs to cut one side. That is the maker’s figure. BikeSocial’s own attack took almost three discs for one cut, so treat any disc count as a rough guide and the Sold Secure grade as the part that matters.",
+      "Sold Secure lists the Grinder Shackle 1 U-Lock 320mm as Pedal Cycle Diamond and Powered Cycle Diamond. If your e-bike policy names the powered grade, this matches it. The shorter 260 mm Grinder S1 (LK375) has the same grades on that listing, so check the code on the box (LK376 is the long one). This review is the 320 mm LK376 only, not the Grinder S2.",
+      "Bennetts BikeSocial measured the inside of the long S1 at about 247 × 115 mm. That is much roomier than the [D1000](/reviews/hiplok-d1000) (92 × 155 mm) or the DX1000 (112 × 205 mm), so it will take a fat e-bike down tube and a stand, or go round a lamp-post more easily than those compact locks. Oxford only publishes the outside size (320 × 184 mm), so use BikeSocial’s figure as a guide and measure your frame and stand to be sure.",
+      "BikeSocial weighed the long S1 at 2,355g. Oxford includes a carry bracket, with a thinner sleeve on one side of the shackle so it slides into the clip; you will want a bit of clearance on the frame to get it in and out. There are three keys and a replacement-key service, plus a 10-year guarantee against defects, per Oxford.",
+      "Choose the Grinder S1 when the policy names Diamond (bike or e-bike), the frame or stand is too chunky for the compact anti-grinder locks, and you will carry about 2.36kg in the bracket. Choose the [Litelok X1](/reviews/litelok-x1) if weight matters most and 101 × 197 mm is enough. Choose the [Hiplok DX1000](/reviews/hiplok-dx1000) if you prefer Hiplok’s design at 112 × 205 mm. How maker anti-grinder claims sit next to the grade is covered in [what to look for in an anti-grinder lock](/for/anti-grinder).",
+    ],
+    bestFor: [
+      "E-bikes and ordinary bikes where the policy names Sold Secure Diamond",
+      "Chunky frames and fat stands that compact anti-grinder locks will not close around",
+      "Riders who want the lock in a frame bracket",
+    ],
+    skipIf: [
+      "You would carry it in a bag every day — it is about 2.36kg",
+      "A compact Diamond lock already closes on your stand",
+      "Gold meets your policy",
+    ],
+    good: [
+      "Sold Secure Diamond for ordinary bikes and for e-bikes",
+      "Roomy shackle, about 247 × 115 mm inside on BikeSocial’s measurement",
+      "Carry bracket in the box",
+      "Double-locking shackle, so both sides need cutting",
+      "Replacement-key service and a 10-year guarantee from Oxford",
+    ],
+    bad: [
+      "About 2.36kg",
+      "Oxford does not publish the weight or inside size; the figures come from BikeSocial",
+      "Two lengths with similar names — check the LK376 code for the 320 mm lock",
+    ],
+    change:
+      "Publish the weight and inside size on the product page, so riders do not have to look to a review to see whether it will close.",
+    faqs: [
+      {
+        q: "Is the Oxford Grinder S1 Sold Secure Diamond?",
+        a: "Yes. Sold Secure lists the Grinder Shackle 1 U-Lock 320mm as Pedal Cycle Diamond and Powered Cycle Diamond. The 260 mm version has the same grades on that listing.",
+      },
+      {
+        q: "How big is the inside of the Grinder S1 320 mm?",
+        a: "Bennetts BikeSocial measured about 247 × 115 mm. Oxford only publishes the outside size, 320 × 184 mm. Measure your frame and stand together before you buy.",
+      },
+      {
+        q: "Grinder S1 or Hiplok DX1000?",
+        a: "Both are larger anti-grinder D-locks with Diamond for bikes and e-bikes. The Grinder S1 320 mm has a bracket and a longer shackle on BikeSocial’s measurement. The [DX1000](/reviews/hiplok-dx1000) is 2.75kg, 112 × 205 mm, with no clip listed. Choose on fit and how you will carry it.",
+      },
+    ],
+    altBest: "litelok-x1",
+    altBestWhy: "You need Diamond for bikes and e-bikes and would rather carry 1.7kg, if 101 × 197 mm is enough for the stand.",
+    altSecond: "hiplok-dx1000",
+    altSecondWhy: "You prefer Hiplok’s anti-grinder design with a 112 × 205 mm locking area.",
+  },
 };
 
 export const catalogueHooks: Record<string, string> = {

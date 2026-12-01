@@ -228,5 +228,24 @@
       "soldSecurePedal": "Diamond",
       "soldSecurePowered": "Gold"
     }
+  },
+  {
+    "asin": "B0H75MQQRT",
+    "lastChecked": "1 December 2026",
+    "name": "Grinder S1 U-lock 14mm x 320mm (LK376)",
+    "brand": "Oxford",
+    "category": "Bike locks",
+    "specs": {
+      "type": "D-lock",
+      "soldSecurePedal": "Diamond",
+      "soldSecurePowered": "Diamond",
+      "shackleMm": 14,
+      "lockingArea": "247 x 115 mm",
+      "weightKg": 2.36,
+      "keys": 3,
+      "frameMount": true,
+      "cableIncluded": false,
+      "angleGrinderResistant": true
+    }
   }
 ]

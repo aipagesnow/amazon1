@@ -159,6 +159,8 @@ export const REVIEW_META_OVERRIDES: Record<string, string> = {
     "Sold Secure Pedal Cycle Diamond at about 0.97kg, 140 × 85 mm. Measure the stand. The mount is sold separately. Confirm the e-bike grade on Sold Secure.",
   "kryptonite-new-york-fahgettaboudit-1415":
     "Sold Secure Diamond for ordinary bikes, Gold for e-bikes. A 150 cm chain at 6.92kg for reach at home rather than a commute, compared with the 1410.",
+  "oxford-grinder-s1":
+    "Oxford Grinder S1 (LK376, 320 mm): Sold Secure Diamond for bikes and e-bikes, about 2.36kg, roomy shackle, carry bracket included. Sold as anti-grinder.",
 };
 
 export const REVIEW_TITLE_OVERRIDES: Record<string, string> = {
@@ -178,6 +180,7 @@ export const REVIEW_TITLE_OVERRIDES: Record<string, string> = {
     "Kryptonite Fahgettaboudit Mini review: Sold Secure Gold, 2.06kg",
   "abus-bordo-granit-6500k": "ABUS Bordo Granit XPlus 6500 review",
   "kryptonite-new-york-fahgettaboudit-1415": "New York Fahgettaboudit 1415 chain review",
+  "oxford-grinder-s1": "Oxford Grinder S1 review: Sold Secure Diamond, 2.36kg",
 };
 
 export const REVIEW_DIRECT_ANSWERS: Record<string, string> = {
@@ -195,6 +198,8 @@ export const REVIEW_DIRECT_ANSWERS: Record<string, string> = {
     "Short answer: the New York Fahgettaboudit 1415 is a home chain for when 100 cm won’t reach your post, ground anchor or second bike. Sold Secure lists it as Diamond for ordinary bikes and Gold for e-bikes, and at 150 cm and 6.92kg it stays where the bike is stored. If 100 cm is enough, the New York 1410 has the same grades at 4.9kg.",
   "hiplok-dx1000":
     "Short answer: the Hiplok DX1000 is the one we’d look at if the D1000’s 92 × 155 mm shackle won’t close round your stand or frame. It’s Sold Secure Diamond for ordinary bikes and e-bikes, with a larger 112 × 205 mm locking area. Here’s the catch: it’s 2.75kg with no frame mount in the box, so you’ll be carrying it in a bag.",
+  "oxford-grinder-s1":
+    "The long 320 mm Oxford Grinder S1 (LK376) is Sold Secure Diamond for ordinary bikes and for e-bikes. Oxford lists a 14 mm hardened steel core under a carbide coating, and a carry bracket in the box. Oxford does not publish the weight or inside size; Bennetts BikeSocial measured this size at 2,355g, with about 247 × 115 mm inside. It is a better fit when compact anti-grinder locks will not close, if you will carry about 2.36kg in the bracket.",
 };
 
 export const REVIEW_RELATED_WELLS: Record<
@@ -271,6 +276,12 @@ export const REVIEW_RELATED_WELLS: Record<
     title: "D-lock vs chain lock",
     blurb:
       "A D-lock for the ride and a chain for reach at home. The 1415 is the longer chain to leave where the bike is stored.",
+  },
+  "oxford-grinder-s1": {
+    href: "/for/anti-grinder",
+    title: "What to look for in an anti-grinder lock",
+    blurb:
+      "How Sold Secure Diamond sits next to maker anti-grinder claims, and what to measure before you buy a heavier lock.",
   },
 };
 
