@@ -894,7 +894,7 @@ export const reviewCopy: Record<string, ReviewCopy> = {
   },
   "oxford-grinder-s1": {
     hook: "If you need Diamond for an e-bike and want a frame bracket and a roomy shackle, the 320 mm Oxford Grinder S1 is a good option, at about 2.36kg.",
-    job: "Diamond for bikes and e-bikes, bracket included, about 247 × 115 mm inside.",
+    job: "A carry bracket in the box, and about 247 × 115 mm inside.",
     meta: "Oxford Grinder S1 (LK376, 320 mm): Sold Secure Diamond for bikes and e-bikes, about 2.36kg, roomy shackle, carry bracket included. Sold as anti-grinder.",
     stamp: "Diamond (bikes and e-bikes)",
     verdict:

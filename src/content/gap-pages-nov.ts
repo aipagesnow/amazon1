@@ -14,7 +14,7 @@ export const DELIVERY_H1 = "Best bike locks for delivery riders and e-bikes";
 export const DELIVERY_META =
   "Bike locks for delivery work and e-bikes: quick to use at every drop, Sold Secure graded for e-bikes where it matters, with weights and locking areas.";
 export const DELIVERY_DIRECT =
-  "Short answer: if you're on an e-bike, we'd carry the Hiplok D1000. It's Sold Secure Diamond for e-bikes as well as ordinary bikes, at 1.93kg, though it has no frame mount. On a pedal bike, the OnGuard Pitbull STD 8003 is Diamond at 1.44kg and clips to the frame, so it's quicker to grab at every drop.";
+  "Short answer: if you're on an e-bike, we'd carry the Hiplok D1000. It's Sold Secure Diamond for e-bikes as well as ordinary bikes, at 1.93kg, though it has no frame mount. The Litelok X1 is also Diamond for e-bikes, at 1.7kg, if you will carry it. The Oxford Grinder S1 has both Diamond grades and a carry bracket, but at about 2.36kg it is a heavier option for a day of drops. On a pedal bike, the OnGuard Pitbull STD 8003 is Diamond at 1.44kg and clips to the frame, so it's quicker to grab at every drop.";
 
 export const DELIVERY_PICKS: GapPick[] = [
   {
@@ -50,7 +50,7 @@ export const DELIVERY_SECTIONS: GapSection[] = [
     h2: "Which locks are insurance-approved for e-bikes?",
     paragraphs: [
       "Sold Secure tests e-bike locks separately, and a lock can be Diamond for an ordinary bike but only Gold for an e-bike. If your policy names the e-bike grade, that's the one to match.",
-      "Of the locks we cover, the [Hiplok D1000](/reviews/hiplok-d1000) and [DX1000](/reviews/hiplok-dx1000) are Diamond for e-bikes. The [ABUS Granit XPlus 540](/reviews/abus-granit-xplus-540) and the New York chains are Diamond for ordinary bikes and Gold for e-bikes. You can check any lock on [Sold Secure's approved product search](https://soldsecure.com/approved-product-search).",
+      "Of the locks we cover, the [Hiplok D1000](/reviews/hiplok-d1000), [DX1000](/reviews/hiplok-dx1000), [Litelok X1](/reviews/litelok-x1) and [Oxford Grinder S1](/reviews/oxford-grinder-s1) are Diamond for e-bikes. The Grinder S1 includes a carry bracket; at about 2.36kg it is heavier than the D1000 or the X1 for a day of drops. The [ABUS Granit XPlus 540](/reviews/abus-granit-xplus-540) and the New York chains are Diamond for ordinary bikes and Gold for e-bikes. You can check any lock on [Sold Secure's approved product search](https://soldsecure.com/approved-product-search).",
       "Worth knowing: if you ride for work, check your policy covers business use. Plenty of personal cycle and home policies don't, and that's a separate question from the lock grade. [Best bike lock for insurance](/for/insurance) goes through the policy side.",
     ],
   },
@@ -76,7 +76,11 @@ export const DELIVERY_FAQS: GapFaq[] = [
   },
   {
     q: "Do e-bikes need a different Sold Secure grade?",
-    a: "Sold Secure grades e-bike locks separately. The ABUS Granit XPlus 540 is Diamond for ordinary bikes but Gold for e-bikes, for example. The Hiplok D1000 and DX1000 are Diamond for both.",
+    a: "Sold Secure grades e-bike locks separately. The ABUS Granit XPlus 540 is Diamond for ordinary bikes but Gold for e-bikes, for example. The Hiplok D1000 and DX1000, the Litelok X1 and the Oxford Grinder S1 are Diamond for both.",
+  },
+  {
+    q: "What is the best e-bike lock for delivery work?",
+    a: "Match the Powered Cycle grade on the policy first, then how often you will lock up. For a day of drops, the [Hiplok D1000](/reviews/hiplok-d1000) is the e-bike pick here: Sold Secure Diamond for e-bikes, 1.93kg, though there is no frame mount, and you need to measure 92 × 155 mm. The [Litelok X1](/reviews/litelok-x1) is also Diamond for e-bikes at 1.7kg. The [Oxford Grinder S1](/reviews/oxford-grinder-s1) has both Diamond grades and a bracket, but at about 2.36kg it is a heavier carry between drops. The [DX1000](/reviews/hiplok-dx1000) is the wider shackle if the D1000 will not close. Then check the insurer covers business use. [Best bike lock for insurance](/for/insurance) covers the policy side.",
   },
   {
     q: "Is a cable lock enough for a quick delivery stop?",

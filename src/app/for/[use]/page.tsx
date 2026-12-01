@@ -88,6 +88,11 @@ export default async function UseCasePage({ params }: Props) {
         <DisclosureStrip />
       </PageHero>
       <article className="prose wrap tight">
+        {item.directAnswer ? (
+          <p className="direct-answer">
+            <RichText text={item.directAnswer} />
+          </p>
+        ) : null}
         {item.fold ? (
           <div className="fold-block">
             <article>
