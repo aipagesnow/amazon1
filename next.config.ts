@@ -18,6 +18,15 @@ const nextConfig: NextConfig = {
   eslint: { ignoreDuringBuilds: true },
   images: {
     formats: ["image/avif", "image/webp"],
+    // Allow-list only. Amazon product images must still use unoptimized / a
+    // pass-through loader so they are not re-hosted by the Next/Vercel optimiser.
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "m.media-amazon.com",
+        pathname: "/images/I/**",
+      },
+    ],
   },
   async redirects() {
     return [

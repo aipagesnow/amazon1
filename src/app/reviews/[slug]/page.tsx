@@ -8,8 +8,11 @@ import { articleJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { displayName, productBySlug, REVIEW_SLUGS } from "@/lib/products";
 import { pageUrl } from "@/lib/site";
 
+const AMAZON_MEDIA_SLUGS = new Set(["oxford-grinder-s1"]);
+
 export function generateStaticParams() {
-  return REVIEW_SLUGS.map((slug) => ({ slug }));
+  // Opted-in Amazon-media reviews have their own route (ISR + Creators API data).
+  return REVIEW_SLUGS.filter((slug) => !AMAZON_MEDIA_SLUGS.has(slug)).map((slug) => ({ slug }));
 }
 
 type Props = { params: Promise<{ slug: string }> };
