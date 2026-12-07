@@ -24,8 +24,86 @@ export function AmazonCta({ asin, live, className, label = "See on Amazon" }: Ct
   return <SeeOnAmazonLink asin={asin} href={href} className={className} label={label} />;
 }
 
+type LiveSeeProps = {
+  asin: string;
+  live?: ProductLive | null;
+  className?: string;
+  variant?: "button" | "text";
+  label?: string;
+};
+
+/** Drop-in for SeeOnAmazon: uses the API detailPageURL when live data exists, else the tagged fallback link. */
+export function LiveSeeOnAmazon({ asin, live = null, className, variant = "button", label = "See on Amazon" }: LiveSeeProps) {
+  const cls = className ?? (variant === "text" ? "amazon-text" : "see-on-amazon");
+  return <AmazonCta asin={asin} live={live} className={cls} label={label} />;
+}
+
 function primaryImage(live: ProductLive): AmazonImageSize | null {
   return live.image?.large ?? live.image?.medium ?? live.image?.small ?? null;
+}
+
+function imageSrcSet(live: ProductLive): string {
+  return [
+    live.image?.small ? `${live.image.small.url} ${live.image.small.width}w` : null,
+    live.image?.medium ? `${live.image.medium.url} ${live.image.medium.width}w` : null,
+    live.image?.large ? `${live.image.large.url} ${live.image.large.width}w` : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+}
+
+/** Price with as-of stamp and the official disclaimer behind Details. Nothing if no usable price. */
+export function AmazonPriceLine({ live }: { live: ProductLive }) {
+  const showPrice = canShowPrice(live);
+  const unavailable = isUnavailable(live);
+  const asOf = formatAsOf(live.fetchedAt);
+  if (showPrice) {
+    return (
+      <div className="amazon-price">
+        Amazon.co.uk price: <strong>{live.price!.display}</strong>
+        {asOf ? <> · {asOf}</> : null}
+        {" · "}
+        <details className="amazon-price-details">
+          <summary>Details</summary>
+          <p>{PRICE_DISCLAIMER}</p>
+        </details>
+      </div>
+    );
+  }
+  if (unavailable) {
+    return <p className="amazon-price amazon-price-unavailable">Currently unavailable on Amazon.co.uk</p>;
+  }
+  if (live.violatesMAP) return <p className="amazon-price">See price on Amazon</p>;
+  return null;
+}
+
+/**
+ * Compact packshot and price for tiles and best-of cards. Same licence rules as the review block:
+ * hotlinked Amazon URLs only, contain in a white box, no crop or overlay.
+ */
+export function AmazonThumb({ live, alt }: { live: ProductLive | null; alt: string }) {
+  if (!live || live.isDead) return null;
+  const image = primaryImage(live);
+  if (!image) return null;
+  return (
+    <div className="amazon-thumb">
+      <div className="amazon-thumb-frame">
+        {/* Native img: Amazon URLs only, never through the Next/Vercel optimiser. */}
+        <img
+          src={image.url}
+          alt={alt}
+          width={image.width}
+          height={image.height}
+          srcSet={imageSrcSet(live) || undefined}
+          sizes="(max-width: 719px) 120px, 160px"
+          loading="lazy"
+          decoding="async"
+          style={{ objectFit: "contain", width: "100%", height: "100%" }}
+        />
+      </div>
+      <AmazonPriceLine live={live} />
+    </div>
+  );
 }
 
 type Props = {
@@ -44,16 +122,7 @@ type Props = {
  */
 export function AmazonProductMedia({ live, alt, asin, priority = false }: Props) {
   const image = primaryImage(live);
-  const showPrice = canShowPrice(live);
-  const unavailable = isUnavailable(live);
-  const asOf = formatAsOf(live.fetchedAt);
-  const srcSet = [
-    live.image?.small ? `${live.image.small.url} ${live.image.small.width}w` : null,
-    live.image?.medium ? `${live.image.medium.url} ${live.image.medium.width}w` : null,
-    live.image?.large ? `${live.image.large.url} ${live.image.large.width}w` : null,
-  ]
-    .filter(Boolean)
-    .join(", ");
+  const srcSet = imageSrcSet(live);
 
   return (
     <div className="amazon-media">
@@ -80,21 +149,7 @@ export function AmazonProductMedia({ live, alt, asin, priority = false }: Props)
         </div>
       ) : null}
 
-      {showPrice ? (
-        <div className="amazon-price">
-          Amazon.co.uk price: <strong>{live.price!.display}</strong>
-          {asOf ? <> · {asOf}</> : null}
-          {" · "}
-          <details className="amazon-price-details">
-            <summary>Details</summary>
-            <p>{PRICE_DISCLAIMER}</p>
-          </details>
-        </div>
-      ) : unavailable ? (
-        <p className="amazon-price amazon-price-unavailable">Currently unavailable on Amazon.co.uk</p>
-      ) : live.violatesMAP ? (
-        <p className="amazon-price">See price on Amazon</p>
-      ) : null}
+      <AmazonPriceLine live={live} />
 
       <AmazonCta
         asin={asin}

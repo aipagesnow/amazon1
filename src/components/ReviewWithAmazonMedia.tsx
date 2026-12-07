@@ -1,6 +1,6 @@
 /**
- * Review layout used only on opted-in pages (currently /reviews/oxford-grinder-s1).
- * Shared ReviewArticle, ProductCard and LockTile are left unchanged so locked pages stay as they are.
+ * Review layout with the Creators API packshot. Falls back to the original layout when there is no live data.
+ * Copy and structure are identical to ReviewArticle (diffed); only the media block and the API money link are added.
  */
 import Link from "next/link";
 import { DisclosureStrip } from "@/components/DisclosureStrip";

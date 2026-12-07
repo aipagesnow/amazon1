@@ -16,9 +16,13 @@ import {
   INSURANCE_BODY_EXTRA,
 } from "@/content/thickening";
 import { articleJsonLd, faqJsonLd } from "@/lib/jsonld";
+import { getAllLive } from "@/lib/creators/live";
 import { photoAlt, photos } from "@/lib/photos";
 import { productBySlug } from "@/lib/products";
 import { pageUrl } from "@/lib/site";
+
+/** Hourly ISR so prices and image URLs refresh well inside the 24-hour licence limit. */
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return CASES.map((c) => ({ use: c.slug }));
@@ -52,6 +56,7 @@ export default async function UseCasePage({ params }: Props) {
   const item = useOf(use);
   if (!item) notFound();
   const products = item.picks.map((slug) => productBySlug(slug)!);
+  const live = await getAllLive();
 
   return (
     <>
@@ -124,7 +129,7 @@ export default async function UseCasePage({ params }: Props) {
         <h2>{item.h2}</h2>
         <div className="cards">
           {products.map((p) => (
-            <ProductCard key={p.asin} product={p} />
+            <ProductCard key={p.asin} product={p} live={live[p.asin] ?? null} />
           ))}
         </div>
 

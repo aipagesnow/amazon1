@@ -8,6 +8,7 @@ import { ProductCard } from "@/components/ProductCard";
 import { REVIEW_GROUPS, REVIEWS_INTRO, REVIEWS_LEDE } from "@/content/pages";
 import { REVIEWS_INTRO_EXTRA, REVIEWS_META } from "@/content/thickening";
 import { articleJsonLd, itemListJsonLd } from "@/lib/jsonld";
+import { getAllLive } from "@/lib/creators/live";
 import { photoAlt, photos } from "@/lib/photos";
 import {
   ALTERNATIVES_PATH,
@@ -39,7 +40,12 @@ export const metadata: Metadata = {
 
 const GROUPS = REVIEW_GROUPS;
 
-export default function ReviewsIndexPage() {
+
+/** Hourly ISR so prices and image URLs refresh well inside the 24-hour licence limit. */
+export const revalidate = 3600;
+
+export default async function ReviewsIndexPage() {
+  const live = await getAllLive();
   const items = REVIEW_SLUGS.map((slug) => productBySlug(slug)!).filter(Boolean);
 
   return (
@@ -90,7 +96,7 @@ export default function ReviewsIndexPage() {
             <div className="reviewed-list">
               {group.slugs.map((slug) => {
                 const product = productBySlug(slug);
-                return product ? <ProductCard key={product.asin} product={product} /> : null;
+                return product ? <ProductCard key={product.asin} product={product} live={live[product.asin] ?? null} /> : null;
               })}
             </div>
           </section>

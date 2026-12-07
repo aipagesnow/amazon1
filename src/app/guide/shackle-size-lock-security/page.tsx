@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { GapPage, gapMetadata } from "@/components/GapPage";
-import { SeeOnAmazon } from "@/components/SeeOnAmazon";
+import { LiveSeeOnAmazon } from "@/components/AmazonProductMedia";
+import { getAllLive } from "@/lib/creators/live";
 import { SHACKLE_DIRECT, SHACKLE_FAQS, SHACKLE_H1, SHACKLE_META, SHACKLE_PATH, SHACKLE_SECTIONS, SHACKLE_TABLE_ASINS, SHACKLE_TITLE } from "@/content/gap-pages";
 import { photoAlt, photos } from "@/lib/photos";
 import { displayName, productByAsin, reviewHref } from "@/lib/products";
@@ -9,7 +10,11 @@ import { pageUrl } from "@/lib/site";
 
 export const metadata: Metadata = gapMetadata(SHACKLE_PATH, SHACKLE_TITLE, SHACKLE_META, pageUrl(SHACKLE_PATH));
 
-export default function ShackleSizePage() {
+/** Hourly ISR so prices and image URLs refresh well inside the 24-hour licence limit. */
+export const revalidate = 3600;
+
+export default async function ShackleSizePage() {
+  const live = await getAllLive();
   const rows = SHACKLE_TABLE_ASINS.map((a) => productByAsin(a)!);
   return (
     <GapPage
@@ -52,7 +57,7 @@ export default function ShackleSizePage() {
                     </td>
                     <td>{p.specs?.weightKg}kg</td>
                     <td>
-                      <SeeOnAmazon asin={p.asin} variant="text" />
+                      <LiveSeeOnAmazon asin={p.asin} live={live[p.asin] ?? null} variant="text" />
                     </td>
                   </tr>
                 ))}

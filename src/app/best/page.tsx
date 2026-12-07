@@ -4,7 +4,9 @@ import { DisclosureStrip } from "@/components/DisclosureStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { RichText } from "@/components/RichText";
-import { SeeOnAmazon } from "@/components/SeeOnAmazon";
+import { AmazonThumb, LiveSeeOnAmazon } from "@/components/AmazonProductMedia";
+import { getAllLive } from "@/lib/creators/live";
+import { mediaAlt } from "@/lib/creators/alt";
 import { WeightCompare } from "@/components/SpecTable";
 import { BEST_LEDE, BEST_VERDICTS, BEST_WEIGHT } from "@/content/pages";
 import { BEST_FAQS, BEST_META } from "@/content/thickening";
@@ -126,7 +128,11 @@ function SourceLink({ href, children }: { href: string; children: string }) {
   );
 }
 
-export default function BestPage() {
+/** Hourly ISR so prices and image URLs refresh well inside the 24-hour licence limit. */
+export const revalidate = 3600;
+
+export default async function BestPage() {
+  const live = await getAllLive();
   const rows = BEST_OF_ASINS.map((asin) => productByAsin(asin)).filter(Boolean) as Product[];
   const weights = rows
     .filter((p) => typeof p.specs?.weightKg === "number")
@@ -187,7 +193,8 @@ export default function BestPage() {
               const href = reviewHref(product);
               const isLead = index === 0;
               const amazon = (
-                <SeeOnAmazon
+                <LiveSeeOnAmazon
+                  live={live[product.asin] ?? null}
                   asin={product.asin}
                   className={isLead ? "btn-amazon" : undefined}
                   label={isLead ? "See on Amazon" : `See ${displayName(product)} on Amazon`}
@@ -277,7 +284,8 @@ export default function BestPage() {
                           </Link>
                         ) : null}
                         <br />
-                        <SeeOnAmazon
+                        <LiveSeeOnAmazon
+                  live={live[p.asin] ?? null}
                           asin={p.asin}
                           variant="text"
                           label={`See ${shortName(p)} on Amazon`}
@@ -303,6 +311,7 @@ export default function BestPage() {
               <article className="best-card card" key={p.asin}>
                 <p className="kicker">{specValue(p, "type") ?? "Lock"}</p>
                 <h3>{href ? <Link href={href}>{displayName(p)}</Link> : displayName(p)}</h3>
+                <AmazonThumb live={live[p.asin] ?? null} alt={mediaAlt(p)} />
                 <dl className="best-card-specs">
                   <div>
                     <dt>Sold Secure</dt>
@@ -333,7 +342,8 @@ export default function BestPage() {
                       Read the review
                     </Link>
                   ) : null}
-                  <SeeOnAmazon
+                  <LiveSeeOnAmazon
+                  live={live[p.asin] ?? null}
                     asin={p.asin}
                     variant="text"
                     label={`See ${shortName(p)} on Amazon`}
@@ -465,7 +475,7 @@ export default function BestPage() {
       {lead ? (
         <div className="review-sticky" aria-label="Buy Lightest Diamond with mount">
           <span className="sticky-name">{displayName(lead)}</span>
-          <SeeOnAmazon asin={lead.asin} className="btn-amazon" label="See on Amazon" />
+          <LiveSeeOnAmazon asin={lead.asin} live={live[lead.asin] ?? null} className="btn-amazon" label="See on Amazon" />
         </div>
       ) : null}
     </>

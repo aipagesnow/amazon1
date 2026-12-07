@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { GradeStamp } from "@/components/GradeStamp";
+import { AmazonCta, AmazonThumb } from "@/components/AmazonProductMedia";
 import { SeeOnAmazon } from "@/components/SeeOnAmazon";
+import { mediaAlt } from "@/lib/creators/alt";
+import type { ProductLive } from "@/lib/creators/types";
 import { hookFor, reviewCopy } from "@/content/editorial";
 import { displayName, Product, reviewHref, shortName, specLine } from "@/lib/products";
 
@@ -9,9 +12,11 @@ type Props = {
   bestFor?: string;
   caveat?: string;
   compact?: boolean;
+  /** Opt-in Creators API data. When absent the tile renders exactly as before. */
+  live?: ProductLive | null;
 };
 
-export function LockTile({ product, bestFor, caveat, compact = false }: Props) {
+export function LockTile({ product, bestFor, caveat, compact = false, live = null }: Props) {
   const href = reviewHref(product);
   const kind = product.specs?.type;
   const job = bestFor ?? reviewCopy[product.slug]?.job ?? hookFor(product);
@@ -21,6 +26,7 @@ export function LockTile({ product, bestFor, caveat, compact = false }: Props) {
 
   return (
     <article className={compact ? "lock-tile compact" : "lock-tile"}>
+      {live && !live.isDead ? <AmazonThumb live={live} alt={mediaAlt(product)} /> : null}
       {compact ? null : (
         <p className="kicker">
           {product.brand}
@@ -51,7 +57,11 @@ export function LockTile({ product, bestFor, caveat, compact = false }: Props) {
         ) : (
           <span className="meta">No full review of this lock yet.</span>
         )}
-        <SeeOnAmazon asin={product.asin} variant="text" />
+        {live ? (
+          <AmazonCta asin={product.asin} live={live} className="amazon-text" />
+        ) : (
+          <SeeOnAmazon asin={product.asin} variant="text" />
+        )}
       </p>
     </article>
   );

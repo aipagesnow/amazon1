@@ -22,3 +22,7 @@ Live prices, when shown, refresh at least hourly, carry an “as of” time in G
 
 ## Note
 Photos are illustrative/editorial for the bike-lock niche (UK street, station, and fit scenes), except the opted-in Amazon packshot described above. Scene banners are not claimed as Amazon-owned assets, and they are not hands-on lab or packshot photography unless the page copy says otherwise.
+
+## Amazon product images (Creators API, UK)
+
+Every review, the hub, /best, the compact/delivery/anchor/cable guides, /for/* and /vs/* now use the Creators API packshot and price where the ASIN is accessible. One batched GetItems per hour (cached 1h, dropped after 23h). Hotlinked from m.media-amazon.com with a native img, no optimiser, no crop. Money buttons use the API detailPageURL unchanged. Fallback is the old tagged /dp/ASIN link with no image. Litelok X1 is skipped on purpose (its ASIN now returns a Moto listing).

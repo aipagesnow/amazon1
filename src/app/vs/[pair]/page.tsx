@@ -5,7 +5,10 @@ import { DisclosureStrip } from "@/components/DisclosureStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { RichText } from "@/components/RichText";
-import { SeeOnAmazon } from "@/components/SeeOnAmazon";
+import { AmazonThumb, LiveSeeOnAmazon } from "@/components/AmazonProductMedia";
+import { getAllLive } from "@/lib/creators/live";
+import { mediaAlt } from "@/lib/creators/alt";
+import type { ProductLive } from "@/lib/creators/types";
 import { CompareTable } from "@/components/SpecTable";
 import { pairOf, PAIRS } from "@/content/pages";
 import { VS_AFTER_EXTRA } from "@/content/thickening";
@@ -13,6 +16,9 @@ import { articleJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { photoAlt, photos } from "@/lib/photos";
 import { displayName, Product, productBySlug, reviewHref } from "@/lib/products";
 import { pageUrl } from "@/lib/site";
+
+/** Hourly ISR so prices and image URLs refresh well inside the 24-hour licence limit. */
+export const revalidate = 3600;
 
 export function generateStaticParams() {
   return PAIRS.map((p) => ({ pair: p.slug }));
@@ -46,12 +52,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function ProductCol({ product, kicker }: { product: Product; kicker: string }) {
+function ProductCol({ product, kicker, live }: { product: Product; kicker: string; live: ProductLive | null }) {
   const href = reviewHref(product);
   return (
     <div className="vs-col">
       <p className="kicker">{kicker}</p>
       <h3>{displayName(product)}</h3>
+      <AmazonThumb live={live} alt={mediaAlt(product)} />
       {href ? (
         <p>
           <Link href={href} className="primary-link">
@@ -59,7 +66,7 @@ function ProductCol({ product, kicker }: { product: Product; kicker: string }) {
           </Link>
         </p>
       ) : null}
-      <SeeOnAmazon asin={product.asin} className="see-on-amazon" />
+      <LiveSeeOnAmazon asin={product.asin} live={live} className="see-on-amazon" />
     </div>
   );
 }
@@ -70,6 +77,7 @@ export default async function VsPage({ params }: Props) {
   if (!pair) notFound();
   const a = productBySlug(pair.a)!;
   const b = productBySlug(pair.b)!;
+  const live = await getAllLive();
 
   return (
     <>
@@ -137,8 +145,8 @@ export default async function VsPage({ params }: Props) {
         ) : null}
         <h2>Read the reviews</h2>
         <div className="vs-split">
-          <ProductCol product={a} kicker={a.specs?.type ?? "Lock"} />
-          <ProductCol product={b} kicker={b.specs?.type ?? "Lock"} />
+          <ProductCol product={a} kicker={a.specs?.type ?? "Lock"} live={live[a.asin] ?? null} />
+          <ProductCol product={b} kicker={b.specs?.type ?? "Lock"} live={live[b.asin] ?? null} />
         </div>
         {pair.slug === "d-lock-vs-chain" ? (
           <>
