@@ -23,6 +23,7 @@ import {
   reviewHref,
   shortName,
 } from "@/lib/products";
+import { isOnAmazonUk } from "@/lib/amazon";
 import { site } from "@/lib/site";
 import {
   SOLD_SECURE_APPROVED_SEARCH,
@@ -82,13 +83,12 @@ function ReviewNav({ slug }: { slug: string }) {
   );
 }
 
-/** Reviews with GSC clicks but no Amazon clicks: top-pick CTA moved into the hero so it sits above the fold on mobile (layout only). */
-const HERO_CTA_SLUGS = new Set([
-  "onguard-pitbull-dt-8005",
-  "seatylock-mason-140",
-  "onguard-pitbull-std-8003",
-  "kryptonite-new-york-fahgettaboudit-mini",
-]);
+/**
+ * Option: every review with a live Amazon UK listing gets the CTA in the hero, so the first
+ * "See on Amazon" button sits on the first phone screen. Layout only: no copy changes.
+ * (Before this option only four reviews with GSC clicks but no Amazon clicks used the hero CTA.)
+ */
+const HERO_CTA_SLUGS = new Set<string>(REVIEW_SLUGS);
 
 export function ReviewWithAmazonMedia({
   product,
@@ -125,7 +125,7 @@ export function ReviewWithAmazonMedia({
     text: copy.body[i + 1],
   }));
   const rest = copy.body.slice(copy.subheads.length + 1);
-  const heroCta = HERO_CTA_SLUGS.has(product.slug);
+  const heroCta = HERO_CTA_SLUGS.has(product.slug) && isOnAmazonUk(product.asin);
   const guide = REVIEW_GUIDES[product.slug];
 
   return (
