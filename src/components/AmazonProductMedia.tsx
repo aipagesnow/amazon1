@@ -85,9 +85,10 @@ export function AmazonThumb({ live, alt }: { live: ProductLive | null; alt: stri
   if (!live || live.isDead) return null;
   const image = primaryImage(live);
   if (!image) return null;
-  return (
-    <div className="amazon-thumb">
-      <div className="amazon-thumb-frame">
+  // Same href as the money button: API detailPageURL unchanged, else the tagged fallback.
+  const href = isOnAmazonUk(live.asin) ? live.detailPageUrl || amazonUrl(live.asin) : null;
+  const frame = (
+    <div className="amazon-thumb-frame">
         {/* Native img: Amazon URLs only, never through the Next/Vercel optimiser. */}
         <img
           src={image.url}
@@ -95,14 +96,34 @@ export function AmazonThumb({ live, alt }: { live: ProductLive | null; alt: stri
           width={image.width}
           height={image.height}
           srcSet={imageSrcSet(live) || undefined}
-          sizes="(max-width: 719px) 120px, 160px"
+          sizes="(max-width: 719px) 320px, 256px"
           loading="lazy"
           decoding="async"
           style={{ objectFit: "contain", width: "100%", height: "100%" }}
         />
-      </div>
+    </div>
+  );
+  return (
+    <div className="amazon-thumb">
+      {href ? (
+        <a href={href} rel="nofollow sponsored noopener" target="_blank" className="amazon-image-link">
+          {frame}
+        </a>
+      ) : (
+        frame
+      )}
       <AmazonPriceLine live={live} />
     </div>
+  );
+}
+
+/** Wraps a packshot in the tagged Amazon product link when there is one. */
+function AmazonImageLink({ href, children }: { href: string | null; children: React.ReactNode }) {
+  if (!href) return <>{children}</>;
+  return (
+    <a href={href} rel="nofollow sponsored noopener" target="_blank" className="amazon-image-link">
+      {children}
+    </a>
   );
 }
 
@@ -123,10 +144,13 @@ type Props = {
 export function AmazonProductMedia({ live, alt, asin, priority = false }: Props) {
   const image = primaryImage(live);
   const srcSet = imageSrcSet(live);
+  // Same href as the money button: API detailPageURL unchanged, else the tagged fallback.
+  const href = isOnAmazonUk(asin) ? live.detailPageUrl || amazonUrl(asin) : null;
 
   return (
     <div className="amazon-media">
       {image ? (
+        <AmazonImageLink href={href}>
         <div className="amazon-media-frame">
           {/*
             Native img, not next/image: hotlink Amazon's own URLs only.
@@ -140,13 +164,14 @@ export function AmazonProductMedia({ live, alt, asin, priority = false }: Props)
             width={image.width}
             height={image.height}
             srcSet={srcSet || undefined}
-            sizes="(max-width: 479px) 140px, (max-width: 719px) 200px, 360px"
+            sizes="(max-width: 719px) 320px, 360px"
             fetchPriority={priority ? "high" : "auto"}
             loading={priority ? "eager" : "eager"}
             decoding="async"
             style={{ objectFit: "contain", width: "100%", height: "100%" }}
           />
         </div>
+        </AmazonImageLink>
       ) : null}
 
       <AmazonPriceLine live={live} />
