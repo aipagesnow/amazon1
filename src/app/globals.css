@@ -2052,20 +2052,25 @@ table.spec caption {
 /* Opt-in Amazon Creators API media (currently /reviews/oxford-grinder-s1 only). */
 .amazon-review-lead {
   display: grid;
-  grid-template-columns: 8.75rem minmax(0, 1fr);
-  gap: 0.85rem 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
   align-items: start;
   margin: 1.1rem 0 1.5rem;
 }
-@media (min-width: 480px) {
-  .amazon-review-lead {
-    grid-template-columns: 11.25rem minmax(0, 1fr);
-  }
+/* Phones: packshot on top, centred, up to 20rem; verdict below it. */
+.amazon-review-lead > .amazon-media {
+  width: 100%;
+  max-width: 20rem;
+  margin-inline: auto;
 }
 @media (min-width: 720px) {
   .amazon-review-lead {
     grid-template-columns: minmax(16rem, 22.5rem) minmax(0, 1fr);
     gap: 1.1rem 1.35rem;
+  }
+  .amazon-review-lead > .amazon-media {
+    max-width: none;
+    margin-inline: 0;
   }
 }
 .amazon-review-lead .desk-verdict {
@@ -2085,7 +2090,7 @@ table.spec caption {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.7rem;
+  padding: 0.4rem;
   border: 1px solid var(--line);
 }
 .amazon-media-frame img {
@@ -2130,6 +2135,12 @@ table.spec caption {
   margin-top: 0.15rem;
   align-self: start;
 }
+.amazon-image-link {
+  display: block;
+}
+.amazon-media > .amazon-image-link {
+  width: 100%;
+}
 
 /* Compact Creators API packshot for tiles and best-of cards. */
 .amazon-thumb {
@@ -2137,21 +2148,32 @@ table.spec caption {
   flex-direction: column;
   gap: 0.45rem;
   margin: 0 0 0.75rem;
+  align-items: center;
 }
+/* Bigger packshots (9 Dec 2026): phones up to 20rem centred, wider screens up to 16rem. */
 .amazon-thumb-frame {
-  width: 7.5rem;
-  height: 7.5rem;
+  width: 100%;
+  max-width: 20rem;
+  aspect-ratio: 1 / 1;
   background: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem;
+  padding: 0.35rem;
   border: 1px solid var(--line);
 }
+.amazon-thumb > .amazon-image-link {
+  display: block;
+  width: 100%;
+  max-width: 20rem;
+}
+.amazon-thumb > .amazon-image-link .amazon-thumb-frame {
+  max-width: none;
+}
 @media (min-width: 720px) {
-  .amazon-thumb-frame {
-    width: 9rem;
-    height: 9rem;
+  .amazon-thumb-frame,
+  .amazon-thumb > .amazon-image-link {
+    max-width: 16rem;
   }
 }
 .amazon-thumb-frame img {
@@ -2177,8 +2199,7 @@ table.spec caption {
   color: #b7c3bb;
 }
 .lock-tile.compact .amazon-thumb-frame {
-  width: 6rem;
-  height: 6rem;
+  max-width: 6rem;
 }
 .vs-col .amazon-thumb .amazon-price,
 .vs-col .amazon-thumb .amazon-price strong {
