@@ -107,6 +107,12 @@ export default function MethodPage() {
           <p key={p}>{p}</p>
         ))}
 
+        <h2>How we use AI</h2>
+        <p>
+          We use AI tools to help gather and summarise Sold Secure records, manufacturer specs and
+          listings. We check the figures against those sources and choose the picks ourselves.
+        </p>
+
         <h2>How to check a grade</h2>
         <p>
           Grades on Lock Desk come from Sold Secure’s public record and from manufacturer notes.
