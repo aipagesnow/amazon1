@@ -355,6 +355,7 @@ export const REVIEW_GROUPS = [
       "hiplok-dx1000",
       "abus-granit-xplus-540",
       "oxford-grinder-s1",
+      "kryptonite-new-york-fahgettaboudit-mini",
     ],
   },
   {
@@ -364,7 +365,6 @@ export const REVIEW_GROUPS = [
     slugs: [
       "kryptonite-evolution-mini-7",
       "abus-bordo-granit-6500k",
-      "kryptonite-new-york-fahgettaboudit-mini",
     ],
   },
   {
