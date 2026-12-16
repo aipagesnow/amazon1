@@ -344,7 +344,7 @@ export const REVIEW_GROUPS = [
   {
     title: "Sold Secure Diamond D-locks",
     blurb:
-      "For higher-value bikes and policies that name Diamond. The Seatylock Mason 140 is Pedal Cycle Diamond at about 0.97kg with a compact 140 × 85 mm locking area (mount sold separately — confirm e-bike grade on Sold Secure). The X1 is ordinary-bike and e-bike Diamond at 1.7kg with a 101 × 197 mm locking area, carried in a bag on the listing. The Pitbull STD is Diamond with a frame mount (1.44kg, 115 × 230 mm); the DT is that lock plus a cable that isn’t graded; the LS is the long 115 × 292 mm sibling. The D1000 is the compact anti-grinder lock (1.93kg, 92 × 155 mm, no clip) — only if you’ve measured the stand. The DX1000 is the larger Hiplok (2.75kg, 112 × 205 mm, no clip) for e-bikes and cargo when 155 mm won’t close. The ABUS 540 is the long 300 mm shackle for posts a Mini can’t close around; for e-bikes the grade is Gold.",
+      "For higher-value bikes and policies that name Diamond. The Seatylock Mason 140 is Pedal Cycle Diamond at about 0.97kg with a compact 140 × 85 mm locking area (mount sold separately — confirm e-bike grade on Sold Secure). The X1 is ordinary-bike and e-bike Diamond at 1.7kg with a 101 × 197 mm locking area, carried in a bag on the listing. The Pitbull STD is Diamond with a frame mount (1.44kg, 115 × 230 mm); the DT is that lock plus a cable that isn’t graded; the LS is the long 115 × 292 mm sibling. The D1000 is the compact anti-grinder lock (1.93kg, 92 × 155 mm, no clip) — only if you’ve measured the stand. The DX1000 is the larger Hiplok (2.75kg, 112 × 205 mm, no clip) for e-bikes and cargo when 155 mm won’t close. The ABUS 540 is the long 300 mm shackle for posts a Mini can’t close around; for e-bikes the grade is Gold. The New York Mini is 18 mm thick and 2.06kg, with no clip; most weekday riders are better served by the lighter Mini-7.",
     slugs: [
       "seatylock-mason-140",
       "litelok-x1",
@@ -361,7 +361,7 @@ export const REVIEW_GROUPS = [
   {
     title: "Sold Secure Gold — D-lock and folding",
     blurb:
-      "For the many UK household policies that still name Gold. The Evolution Mini-7 is the straightforward choice for a weekday commute when Gold is enough: 1.61kg, a frame clip, and a cable in the box — the cable isn’t Gold. The Bordo 6500K is useful when you need Gold with more folding reach than a Mini and you still want the lock on the bike (120 cm, 2.47kg, SH bracket). The New York Mini is 18 mm thick and 2.06kg, with no clip; most weekday riders are better served by the Mini-7.",
+      "For the many UK household policies that still name Gold. The Evolution Mini-7 is the straightforward choice for a weekday commute when Gold is enough: 1.61kg, a frame clip, and a cable in the box — the cable isn’t Gold. The Bordo 6500K is useful when you need Gold with more folding reach than a Mini and you still want the lock on the bike (120 cm, 2.47kg, SH bracket).",
     slugs: [
       "kryptonite-evolution-mini-7",
       "abus-bordo-granit-6500k",
