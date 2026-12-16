@@ -172,6 +172,10 @@ export default function GuidePage() {
             securing a bike where it lives.
           </li>
           <li>
+            <Link href="/guide/bolt-cutter-resistant-locks">Which locks can&apos;t bolt cutters cut?</Link> —
+            hardened shackles, Sold Secure grades and angle grinders.
+          </li>
+          <li>
             <Link href="/for/delivery-riders">Bike locks for delivery riders and e-bikes</Link> — quick
             locks for many stops a shift.
           </li>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { DisclosureStrip } from "@/components/DisclosureStrip";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
-import { RichText } from "@/components/RichText";
+import { RichText, RichTextBold } from "@/components/RichText";
 import { DESK_LINE, type GapFaq, type GapSection } from "@/content/gap-pages";
 import { articleJsonLd, faqJsonLd } from "@/lib/jsonld";
 
@@ -20,7 +20,30 @@ type Props = {
   sections: GapSection[];
   afterSections?: ReactNode;
   faqs: GapFaq[];
+  /** Opt-in block rendered straight after the section with this heading (e.g. product images). */
+  insertAfter?: { h2: string; node: ReactNode };
+  /** Opt-in: render **bold** markers in section text. Off by default, so other pages are unchanged. */
+  boldSections?: boolean;
+  /** Opt-in: render markdown links in the direct-answer paragraph. Off by default. */
+  richDirect?: boolean;
 };
+
+function ListItem({ text }: { text: string }) {
+  const m = text.match(/^\*\*(.+?)\*\*([\s\S]*)$/);
+  if (!m) {
+    return (
+      <li>
+        <RichText text={text} />
+      </li>
+    );
+  }
+  return (
+    <li>
+      <strong>{m[1]}</strong>
+      <RichText text={m[2]} />
+    </li>
+  );
+}
 
 /** Shared shell for the guide/best-of gap pages — same blocks as /guide and /for/*. */
 export function GapPage(props: Props) {
@@ -36,7 +59,7 @@ export function GapPage(props: Props) {
         <DisclosureStrip />
       </PageHero>
       <article className="prose wrap tight">
-        <p className="direct-answer">{props.direct}</p>
+        <p className="direct-answer">{props.richDirect ? <RichText text={props.direct} /> : props.direct}</p>
         <p className="meta">
           {DESK_LINE} <Link href="/method">How we research</Link>.
         </p>
@@ -46,9 +69,22 @@ export function GapPage(props: Props) {
             <h2>{s.h2}</h2>
             {s.paragraphs.map((p) => (
               <p key={p}>
-                <RichText text={p} />
+                {props.boldSections ? <RichTextBold text={p} /> : <RichText text={p} />}
               </p>
             ))}
+            {s.bullets?.length ? (
+              <ul>
+                {s.bullets.map((b) => (
+                  <ListItem key={b} text={b} />
+                ))}
+              </ul>
+            ) : null}
+            {s.after?.map((p) => (
+              <p key={p}>
+                {props.boldSections ? <RichTextBold text={p} /> : <RichText text={p} />}
+              </p>
+            ))}
+            {props.insertAfter && props.insertAfter.h2 === s.h2 ? props.insertAfter.node : null}
           </section>
         ))}
         {props.afterSections}

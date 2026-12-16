@@ -30,7 +30,8 @@
       "weightKg": 2.06,
       "keys": 3,
       "lockingArea": "83 x 153 mm",
-      "soldSecurePedal": "Gold"
+      "soldSecurePedal": "Diamond",
+      "soldSecurePowered": "Gold"
     }
   },
   {

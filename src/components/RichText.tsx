@@ -24,3 +24,17 @@ export function RichText({ text }: { text: string }) {
     </>
   );
 }
+
+/** RichText plus **bold** markers. Used only where a page opts in. */
+export function RichTextBold({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const m = part.match(/^\*\*([^*]+)\*\*$/);
+        if (m) return <strong key={i}>{m[1]}</strong>;
+        return <RichText key={i} text={part} />;
+      })}
+    </>
+  );
+}

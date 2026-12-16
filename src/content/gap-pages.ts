@@ -6,7 +6,14 @@
 export const DESK_LINE =
   "Desk research from Sold Secure grades and published specs — not a hands-on cut test.";
 
-export type GapSection = { h2: string; paragraphs: string[] };
+export type GapSection = {
+  h2: string;
+  paragraphs: string[];
+  /** Optional bullet list after the paragraphs. */
+  bullets?: string[];
+  /** Optional paragraphs after the bullet list. */
+  after?: string[];
+};
 export type GapFaq = { q: string; a: string };
 
 /* ---------- 1. Bike lock types ---------- */

@@ -58,6 +58,7 @@ export function guidesPaths(): string[] {
     "/guide/shackle-size-lock-security",
     "/guide/cable-locks",
     "/guide/ground-anchors-flats-car-parks",
+    "/guide/bolt-cutter-resistant-locks",
     "/best/compact-bike-locks-small-flats",
     "/best",
     "/vs/evolution-mini-7-vs-d1000",
@@ -79,10 +80,30 @@ export function allPaths(): string[] {
   return [...reviewsPaths(), ...guidesPaths(), ...corePaths()];
 }
 
+/**
+ * Real change dates (YYYY-MM-DD), set by hand when a page is added or genuinely changed.
+ * Never the build time. Pages without an entry get no <lastmod>.
+ */
+const LASTMOD: Record<string, string> = {
+  "/guide/bolt-cutter-resistant-locks": "2026-12-16",
+  // New York Fahgettaboudit Mini grade corrected to Sold Secure Diamond for bikes (16 Dec 2026).
+  "/": "2026-12-16",
+  "/guide": "2026-12-16",
+  "/guide/shackle-size-lock-security": "2026-12-16",
+  "/best": "2026-12-16",
+  "/reviews": "2026-12-16",
+  "/reviews/kryptonite-new-york-fahgettaboudit-mini": "2026-12-16",
+  "/reviews/kryptonite-evolution-mini-7": "2026-12-16",
+  "/for/insurance": "2026-12-16",
+  "/for/commuting": "2026-12-16",
+  "/alternatives/kryptonite-new-york-fahgettaboudit-mini": "2026-12-16",
+};
+
 function urlsetFromPaths(paths: string[]): string {
   return wrapUrlset(
     paths.map((path) =>
       urlTag(loc(path), [
+        ...(LASTMOD[path] ? [`<lastmod>${LASTMOD[path]}</lastmod>`] : []),
         `<changefreq>monthly</changefreq>`,
         `<priority>${path === "/" ? "1.0" : "0.7"}</priority>`,
       ])
@@ -120,6 +141,7 @@ const LABELS: Record<string, string> = {
   "/guide/shackle-size-lock-security": "Shackle size and security",
   "/guide/cable-locks": "Cable locks",
   "/guide/ground-anchors-flats-car-parks": "Ground anchors",
+  "/guide/bolt-cutter-resistant-locks": "Locks and bolt cutters",
   "/best": "Best of",
   "/best/compact-bike-locks-small-flats": "Compact locks for flats",
   "/vs/evolution-mini-7-vs-d1000": "Mini-7 vs D1000",

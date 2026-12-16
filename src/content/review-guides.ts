@@ -17,7 +17,7 @@ export const REVIEW_GUIDES: Record<string, ReviewGuide> = {
         heading: "What the 18 mm shackle does and doesn’t buy you",
         paragraphs: [
           "The 18 mm shackle is the reason people look at this lock. Thicker hardened steel takes longer to cut with hand tools, and it leaves less room inside the lock for a jack or a long-handled lever. That is the whole case for the New York Mini, and it is a fair one.",
-          "What it doesn’t change is the grade. Sold Secure lists this lock as Gold for ordinary bikes, the same grade as the 13 mm Evolution Mini-7. Insurers write the grade and sometimes the model into the policy, not the shackle thickness. So if your policy says Gold, both locks meet it. If it says Diamond, neither does.",
+          "What it doesn’t change is the grade. Sold Secure lists this lock as Diamond for ordinary bikes and Gold for e-bikes, while the 13 mm Evolution Mini-7 is Gold for ordinary bikes. Insurers write the grade and sometimes the model into the policy, not the shackle thickness. So if your policy says Gold, both locks meet it. If it says Diamond for an ordinary bike, the New York Mini meets it but the Mini-7 does not.",
           "It also isn’t sold as angle-grinder resistant. A battery grinder goes through plain hardened steel of either thickness; the thicker shackle mainly makes the thief work longer and use more battery. If grinders are the worry at your stand, read [what to look for in an anti-grinder lock](/for/anti-grinder) before buying any compact D-lock.",
         ],
       },
@@ -49,7 +49,7 @@ export const REVIEW_GUIDES: Record<string, ReviewGuide> = {
       },
     ],
     summary:
-      "A thick, Gold-rated compact D-lock that suits a lock left on a heavy bike or at a regular stand. For daily carry, the [Evolution Mini-7](/reviews/kryptonite-evolution-mini-7) is lighter, has 25 mm more length and comes with a mount; for a Diamond policy, look at the [Litelok X1](/reviews/litelok-x1).",
+      "A thick compact D-lock, Diamond for ordinary bikes, that suits a lock left on a heavy bike or at a regular stand. For daily carry, the [Evolution Mini-7](/reviews/kryptonite-evolution-mini-7) is lighter, has 25 mm more length and comes with a mount; for a Diamond policy, look at the [Litelok X1](/reviews/litelok-x1).",
   },
 
   "onguard-pitbull-dt-8005": {

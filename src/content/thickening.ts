@@ -61,7 +61,7 @@ export const BEST_INTRO_EXTRA =
 export const BEST_FAQS: Faq[] = [
   {
     q: "Why is the New York Mini not on this table?",
-    a: "It’s Sold Secure Gold at 2.06kg with no frame clip. You’d usually be better with the Evolution Mini-7. We still review it because people search the name — see [alternatives to the New York Mini](/alternatives/kryptonite-new-york-fahgettaboudit-mini).",
+    a: "It’s Sold Secure Diamond for ordinary bikes (Gold for e-bikes) at 2.06kg with no frame clip. If Gold is enough, you’d usually be better with the Evolution Mini-7. We still review it because people search the name — see [alternatives to the New York Mini](/alternatives/kryptonite-new-york-fahgettaboudit-mini).",
   },
   {
     q: "Should I buy Diamond for a weekday commute?",
@@ -114,11 +114,11 @@ export const INSURANCE_BODY_EXTRA = [
 ];
 
 export const ALT_META =
-  "2.06kg, no mount, 18 mm Gold. If that is too heavy or too small, carry the Evolution Mini-7, step to Diamond, or keep a New York chain at home.";
+  "2.06kg, 18 mm, no mount, Diamond for ordinary bikes (Gold for e-bikes). If that's too heavy or too small: the Mini-7, e-bike Diamond, or a New York chain.";
 
 export const ALT_BODY_EXTRA = [
   "If you need a lock you will take to work, start with the Evolution Mini-7: same brand family, Gold, 1.61kg, a frame clip, and a cable in the box. The cable is not Gold. For most UK riders whose policy still names Gold, that is the clearer daily choice in this set.",
-  "If the policy names Diamond — including the e-bike grade — a thicker Gold Mini will not fix that. Look at the Litelok X1 (1.7kg, Diamond for ordinary bikes and e-bikes, 101 × 197 mm). The Hiplok D1000 is also Diamond, but only after you have measured its 92 × 155 mm shackle.",
+  "If the policy names Diamond for an e-bike, the New York Mini won’t cover it: it’s Diamond for ordinary bikes but Gold for e-bikes. Look at the Litelok X1 (1.7kg, Diamond for ordinary bikes and e-bikes, 101 × 197 mm). The Hiplok D1000 is also Diamond, but only after you have measured its 92 × 155 mm shackle.",
   "If the problem is reach at home, not thickness on a Mini, the New York 1410 chain is the sibling that uses the name well: 100 cm, 14 mm, 4.9kg, and Sold Secure Diamond for ordinary bikes (Gold for e-bikes). Leave it where the bike is stored overnight. Take a D-lock when you ride away. See [D-lock vs chain](/vs/d-lock-vs-chain).",
   "This page exists because people search for alternatives to the New York Mini. Full write-ups live under [reviews](/reviews). How we pick grades and weights: [how to choose](/guide) and [how we research](/method).",
 ];
@@ -142,7 +142,7 @@ export const REVIEW_META_OVERRIDES: Record<string, string> = {
   "abus-granit-xplus-540":
     "ABUS Granit X Plus 540 (XPlus): Sold Secure Diamond, Gold on e-bikes, 1.8kg, a 108 × 300 mm shackle and a mount, for stands a compact Mini won’t close around.",
   "kryptonite-new-york-fahgettaboudit-mini":
-    "New York Fahgettaboudit Mini: Sold Secure Gold, 2.06 kg, no mount, no cable — a thick second lock; the Evolution Mini-7 is usually easier to carry.",
+    "New York Fahgettaboudit Mini: Sold Secure Diamond (ordinary bikes), Gold (e-bikes), 2.06kg, no mount, no cable. If Gold will do, the Mini-7 is easier to carry.",
   "kryptonite-new-york-fahgettaboudit-1410":
     "100 cm, 14 mm, 4.9kg. Sold Secure Diamond for ordinary bikes, Gold for e-bikes. Extra length for home. The weight suits storage more than a daily commute.",
   "hiplok-dx1000":
@@ -177,7 +177,7 @@ export const REVIEW_TITLE_OVERRIDES: Record<string, string> = {
   "onguard-pitbull-dt-8005":
     "OnGuard Pitbull DT 8005 review: Sold Secure Diamond, 1.6kg + cable",
   "kryptonite-new-york-fahgettaboudit-mini":
-    "Kryptonite Fahgettaboudit Mini review: Sold Secure Gold, 2.06kg",
+    "Kryptonite Fahgettaboudit Mini review: Sold Secure Diamond, 2.06kg",
   "abus-bordo-granit-6500k": "ABUS Bordo Granit XPlus 6500 review",
   "kryptonite-new-york-fahgettaboudit-1415": "New York Fahgettaboudit 1415 chain review",
   "oxford-grinder-s1": "Oxford Grinder S1 review: Sold Secure Diamond, 2.36kg",
